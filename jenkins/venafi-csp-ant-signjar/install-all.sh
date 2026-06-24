@@ -23,7 +23,8 @@ sudo apt-get install git-flow
 wget --https-only --secure-protocol=TLSv1_2 -q -O jenkins-ci.org.key https://pkg.jenkins.io/debian/jenkins-ci.org.key
 echo "${JENKINS_KEY_SHA256}  jenkins-ci.org.key" | sha256sum -c -
 sudo apt-key add jenkins-ci.org.key
-sudo sh -c 'echo deb http://pkg.jenkins.io/debian-stable binary/ > /etc/apt/sources.list.d/jenkins.list'
+# SC-007 (VC-53670): upgraded Jenkins apt repo URL from HTTP to HTTPS
+sudo sh -c 'echo deb https://pkg.jenkins.io/debian-stable binary/ > /etc/apt/sources.list.d/jenkins.list'
 sudo apt-get update
 sudo apt-get install jenkins -y
 

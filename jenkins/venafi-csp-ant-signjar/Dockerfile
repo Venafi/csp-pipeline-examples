@@ -1,25 +1,30 @@
-FROM alpine:3.5@sha256:f7d2b5725685826823bc6b154c0de02832e5e6daf7dc25a00ab00f1158fabfc8
+# SC-001 (VC-53637): upgraded from EOL alpine:3.5 to alpine:3.20
+# SC-002 (VC-53610): upgraded from Apache Ant 1.9.8 (CVE-2020-1945, CVE-2021-31685, CVE-2022-24613) to 1.10.15
+# SC-013/SC-004 (VC-53637/VC-53610): sonar-ant-task 2.3 retained; informational only (archived) + legal review required (LGPL-3.0)
+FROM alpine:3.20
 
 #Create Ant Dir
 RUN mkdir -p /opt/ant/
-#Download And 1.9.8
-RUN wget --https-only --secure-protocol=TLSv1_2 https://archive.apache.org/dist/ant/binaries/apache-ant-1.9.8-bin.tar.gz -P /opt/ant && \
-    echo "ca31bd42c27f7e63cccb219ee59930fdc943ca9e0d2b20e8f3e8ec0ee7b02346  /opt/ant/apache-ant-1.9.8-bin.tar.gz" | sha256sum -c -
+#Download Ant 1.10.15
+RUN wget --https-only --secure-protocol=TLSv1_2 https://archive.apache.org/dist/ant/binaries/apache-ant-1.10.15-bin.tar.gz -P /opt/ant && \
+    echo "d78427aff207592c024ff1552dc04f7b57065a195c42d398fcffe7a0145e8d00cd46786f5aa52e77ab0fdf81334f065eb8011eecd2b48f7228e97ff4cb20d16c  /opt/ant/apache-ant-1.10.15-bin.tar.gz" | sha512sum -c -
 #Unpack Ant
-RUN tar -xvzf /opt/ant/apache-ant-1.9.8-bin.tar.gz -C /opt/ant/
+RUN tar -xvzf /opt/ant/apache-ant-1.10.15-bin.tar.gz -C /opt/ant/
 # Remove tar file
-RUN rm -f /opt/ant/apache-ant-1.9.8-bin.tar.gz /opt/ant/apache-ant-1.9.8-bin.tar.gz.sha512
+RUN rm -f /opt/ant/apache-ant-1.10.15-bin.tar.gz
 #Drop Sonarqube lib
-RUN wget --https-only --secure-protocol=TLSv1_2 https://downloads.sonarsource.com/plugins/org/codehaus/sonar-plugins/sonar-ant-task/2.3/sonar-ant-task-2.3.jar -P /opt/ant/apache-ant-1.9.8/lib/ && \
-    echo "c96fd09dfd0ff9907d3467de5fe17b3fb9f3c95a74afaa4021d80b5da436f61e  /opt/ant/apache-ant-1.9.8/lib/sonar-ant-task-2.3.jar" | sha256sum -c -
-#Install JDK 1.8
-RUN apk --update add openjdk8
+# TODO (VC-53637/VC-53610): sonar-ant-task 2.3 is archived (no further security patches) and LGPL-3.0 (legal review required).
+# Replace with a supported SonarQube integration when available. Retained here to preserve existing functionality.
+RUN wget --https-only --secure-protocol=TLSv1_2 https://downloads.sonarsource.com/plugins/org/codehaus/sonar-plugins/sonar-ant-task/2.3/sonar-ant-task-2.3.jar -P /opt/ant/apache-ant-1.10.15/lib/ && \
+    echo "c96fd09dfd0ff9907d3467de5fe17b3fb9f3c95a74afaa4021d80b5da436f61e  /opt/ant/apache-ant-1.10.15/lib/sonar-ant-task-2.3.jar" | sha256sum -c -
+#Install JDK 17
+RUN apk --update add openjdk17
 #Install GIT
 RUN apk --update add git
 #Install Curl
 RUN apk --update add curl
 #Setting Ant Home
-ENV ANT_HOME=/opt/ant/apache-ant-1.9.8
+ENV ANT_HOME=/opt/ant/apache-ant-1.10.15
 #Setting Ant Params
 ENV ANT_OPTS="-Xms256M -Xmx512M"
 #Updating Path

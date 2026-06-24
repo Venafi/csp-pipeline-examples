@@ -1,6 +1,8 @@
 pipeline {
     agent {
         docker { 
+            // TODO (VC-53670): zosocanuck/venafi-csp-openjdk is a personal Docker Hub image (SC-005).
+            // Migrate to the official Venafi registry image when available.
             image 'zosocanuck/venafi-csp-openjdk:8-jdk'
             args '-u root'
         }

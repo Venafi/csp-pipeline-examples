@@ -22,6 +22,7 @@ spec:
             from: "{{steps.generate-artifact.outputs.artifacts.my-jar}}"
   - name: buildjar
     container:
+      # SC-014 (VC-53670): atlassian/default-image:3 pinned by digest (immutable). Tag :3 is mutable; digest ensures reproducibility.
       image: atlassian/default-image:3@sha256:496b5b602817d68ea0d0b6a030708cd1017f7cb28d69b74f22dfe26229199f91
       command: [sh, -c]
       args: ["wget https://myrepo/test.jar -O /root/test.jar"]
@@ -51,6 +52,9 @@ spec:
           value: Sample-Development-Environment
         - name: INPUT_PATH
           value: /root/test.jar
+      # TODO (VC-53670): zosocanuck/venafi-csp-ubuntu is a personal Docker Hub image (SC-005).
+      # Migrate to the official Venafi registry image when available (e.g., docker.io/venafi/code-signing or quay.io/venafi-gitlab-integration/codesigning-jarsigner).
+      # Digest pin retained for reproducibility in the interim.
       image: zosocanuck/venafi-csp-ubuntu:latest@sha256:6056b44e34b1ddc29f2ed492ae30d7d8583090e7ceef448518b65e1def6173e3
       command: [bash]
       volumeMounts:

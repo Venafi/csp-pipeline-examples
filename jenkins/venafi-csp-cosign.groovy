@@ -2,6 +2,8 @@ pipeline {
     agent {
         docker { 
             alwaysPull true
+            // TODO (VC-53670): zosocanuck/venafi-csp-cosign is a personal Docker Hub image (SC-005).
+            // Migrate to the official Venafi registry image when available.
             image 'zosocanuck/venafi-csp-cosign:ubuntu'
             args '-u root'
         }

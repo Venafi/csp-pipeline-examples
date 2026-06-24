@@ -30,7 +30,7 @@ objects:
         kind: ImageStreamTag
         name: ${SERVICE_NAME}:latest
     postCommit: {}
-    resources: 
+    resources:
       requests:
         cpu: 100m
         memory: 128Mi
@@ -44,8 +44,10 @@ objects:
     strategy:
       sourceStrategy:
         from:
+          # SC-015 (VC-53637): redhat-openjdk18-openshift:1.1 is EOL. Upgraded to UBI9 OpenJDK 17.
+          # Import the ubi9/openjdk-17 ImageStream from registry.access.redhat.com into ${IMAGE_STREAM_NAMESPACE} before use.
           kind: ImageStreamTag
-          name: redhat-openjdk18-openshift:1.1
+          name: openjdk-17-ubi9:latest
           namespace: ${IMAGE_STREAM_NAMESPACE}
       type: Source
     successfulBuildsHistoryLimit: 5
