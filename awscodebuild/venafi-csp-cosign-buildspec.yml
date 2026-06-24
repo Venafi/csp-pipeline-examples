@@ -10,8 +10,9 @@ phases:
       - wget --https-only --secure-protocol=TLSv1_2 https://$TPP_URL/csc/clients/venafi-csc-latest-x86_64.deb
       - echo "${CSP_CLIENT_SHA256}  venafi-csc-latest-x86_64.deb" | sha256sum -c -
       - dpkg -i venafi-csc-latest-x86_64.deb
+      # SC-003 (VC-53610): upgraded cosign from v1.13.1 (CVE-2023-46737, CVE-2024-29902, CVE-2024-29903) to v2.2.4
       - echo Download and install sigstore/cosign
-      - wget --https-only --secure-protocol=TLSv1_2 https://github.com/sigstore/cosign/releases/download/v1.13.1/cosign-linux-pivkey-pkcs11key-amd64 -O cosign
+      - wget --https-only --secure-protocol=TLSv1_2 https://github.com/sigstore/cosign/releases/download/v2.2.4/cosign-linux-pivkey-pkcs11key-amd64 -O cosign
       - echo "${COSIGN_SHA256}  cosign" | sha256sum -c -
       - chmod +x cosign
       - mv cosign /usr/bin/cosign
@@ -20,9 +21,10 @@ phases:
   build:
     commands:
       - echo Build started on `date`
-      - echo Building the Docker image...          
+      - echo Building the Docker image...
       - docker build -t $IMAGE_REPO_NAME:$IMAGE_TAG .
-      - docker tag $IMAGE_REPO_NAME:$IMAGE_TAG docker.io/zosocanuck/$IMAGE_REPO_NAME:$IMAGE_TAG      
+      # TODO (VC-53670): zosocanuck is a personal Docker Hub namespace (SC-005). Replace with official Venafi or your org's registry.
+      - docker tag $IMAGE_REPO_NAME:$IMAGE_TAG docker.io/zosocanuck/$IMAGE_REPO_NAME:$IMAGE_TAG
   post_build:
     commands:
       - echo Build completed on `date`

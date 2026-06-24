@@ -4,14 +4,16 @@ jobs:
   test_csp_client_installer_action:
     runs-on: ubuntu-latest
     permissions:
-      contents: read  
+      contents: read
     steps:
       - name: Install Venafi CSP client
-        uses: venafi/csp-client-installer@main
+        # SC-006 (VC-53670): pinned from mutable @main to immutable SHA
+        uses: venafi/csp-client-installer@2146a693180fb2b055a9f6dd2229ca465a38a939
         with:
             tpp-url: ${{ secrets.TPP_URL }}
       - name: Install Java
-        uses: actions/setup-java@v3
+        # SC-009 (VC-53637): upgraded from deprecated Node 16 actions/setup-java@v3 to @v4
+        uses: actions/setup-java@v4
         with:
             java-version: '11'
       - name: Download resources
